@@ -2,7 +2,7 @@
 
 > Kyoto editorial minimalist focus timer, zero-dependency procedural Web Audio ambient soundscape mixer, and local-first task OS.
 
-**Live Demo:** [https://harmfuldz-netizen.github.io/vortex-kanji/](https://harmfuldz-netizen.github.io/vortex-kanji/)
+**Live Demo:** [https://postyzx.github.io/vortex-kanji/](https://postyzx.github.io/vortex-kanji/)
 
 ---
 
@@ -44,7 +44,7 @@
 Zero build step required. Open `index.html` directly or serve statically:
 
 ```bash
-git clone https://github.com/harmfuldz-netizen/vortex-kanji.git
+git clone https://github.com/postyzx/vortex-kanji.git
 cd vortex-kanji
 npx serve .
 ```
@@ -62,4 +62,4 @@ vortex-kanji/
 
 ## License
 
-MIT © 2026 [POSTYZX / harmfuldz-netizen](https://github.com/harmfuldz-netizen)
+MIT © 2026 [POSTYZX (@postyzx)](https://github.com/postyzx)
