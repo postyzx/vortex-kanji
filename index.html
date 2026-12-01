@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Vortex Kanji — Kyoto Editorial Minimalist Focus Timer, Procedural Web Audio Soundscape Mixer & Task OS." />
+  <meta name="theme-color" content="#111110" />
+  <title>Vortex Kanji — Kyoto Editorial Focus OS</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle sumi paper grain overlay -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <div class="editorial-shell">
+    <!-- Top Masthead -->
+    <header class="masthead">
+      <div class="masthead-brand">
+        <div class="hanko-seal" aria-hidden="true" title="静 — Stillness">静</div>
+        <div class="masthead-titles">
+          <h1>VORTEX KANJI</h1>
+          <p class="masthead-sub">KYOTO FOCUS SANCTUARY &amp; ACOUSTIC ATELIER</p>
+        </div>
+      </div>
+
+      <div class="masthead-right">
+        <div class="date-block">
+          <span id="today-date" class="mono-meta">MON · DEC 01</span>
+          <span class="vertical-sep" aria-hidden="true"></span>
+          <div class="session-tally" title="Completed focus sessions today">
+            <span class="mono-meta muted">SESSIONS TODAY</span>
+            <span id="sessions-count" class="tally-num">00</span>
+            <div id="session-pips" class="session-pips" aria-hidden="true"></div>
+            <span id="focus-minutes" class="mono-meta muted">0m</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Asymmetric Editorial Workspace -->
+    <main class="sanctuary-grid">
+      <!-- LEFT: Precision Focus Timer Sanctuary -->
+      <section class="timer-sanctuary" aria-label="Focus Timer">
+        <!-- Ritual Mode Tabs -->
+        <div class="mode-strip" role="tablist" aria-label="Timer Modes">
+          <button class="mode-btn active" type="button" role="tab" aria-selected="true" data-mode="focus">
+            <span class="mode-kanji">集中</span>
+            <span class="mode-name">25m Focus</span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="deep">
+            <span class="mode-kanji">深淵</span>
+            <span class="mode-name">50m Deep Work</span>
+          </button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="rest">
+            <span class="mode-kanji">休息</span>
+            <span class="mode-name">5m Rest</span>
+          </button>
+        </div>
+
+        <!-- Circular Horological SVG Progress Dial -->
+        <div class="dial-stage">
+          <div id="kanji-watermark" class="kanji-watermark" aria-hidden="true">集中</div>
+
+          <div class="dial-wrapper">
+            <svg class="timer-svg" viewBox="0 0 320 320" aria-hidden="true">
+              <defs>
+                <filter id="vermilion-glow" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur stdDeviation="3.2" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+
+              <!-- 60 Precision Radial Horological Ticks -->
+              <g id="dial-ticks" class="dial-ticks"></g>
+
+              <!-- Subtle Inner Decorative Hairline -->
+              <circle cx="160" cy="160" r="114" class="dial-inner-ring" />
+
+              <!-- Base Track -->
+              <circle cx="160" cy="160" r="132" class="dial-track" />
+
+              <!-- Animated Hanko Vermilion Progress Arc -->
+              <circle
+                id="dial-progress"
+                cx="160"
+                cy="160"
+                r="132"
+                class="dial-progress"
+                transform="rotate(-90 160 160)"
+              />
+
+              <!-- Orbital Leading Head Bead -->
+              <circle
+                id="dial-bead"
+                cx="160"
+                cy="28"
+                r="4.6"
+                class="dial-bead"
+                filter="url(#vermilion-glow)"
+              />
+            </svg>
+
+            <div class="dial-center">
+              <span id="timer-state-label" class="timer-state">STILLNESS · READY</span>
+              <time id="timer-display" class="timer-digits" aria-live="off">25:00</time>
+              <p id="active-intent" class="active-intent">
+                <span class="intent-dot"></span>
+                <span id="active-intent-text">Select a task to anchor this session</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Primary Controls -->
+        <div class="timer-controls">
+          <button id="btn-toggle-timer" class="btn-primary" type="button">
+            <span id="timer-btn-label">Begin Focus</span>
+          </button>
+          <button id="btn-reset-timer" class="btn-outline" type="button" title="Reset timer (R)">
+            Reset
+          </button>
+          <button id="btn-chime-test" class="btn-subtle" type="button" title="Preview completion singing bowl chime">
+            Bell
+          </button>
+        </div>
+
+        <!-- Editorial Keyboard Legend & Maxim -->
+        <footer class="sanctuary-footer">
+          <div class="shortcut-row">
+            <span><kbd>Space</kbd> Play / Pause</span>
+            <span><kbd>R</kbd> Reset</span>
+            <span><kbd>1–3</kbd> Modes</span>
+            <span><kbd>M</kbd> Mute Audio</span>
+          </div>
+          <blockquote id="zen-maxim" class="zen-maxim">
+            “One breath, one stroke — stillness sharpens the edge of attention.”
+          </blockquote>
+        </footer>
+      </section>
+
+      <!-- RIGHT: Acoustic Soundscape Atelier + Task Ledger -->
+      <div class="atelier-column">
+        <!-- Module 01: Procedural Ambient Soundscape Mixer -->
+        <section class="atelier-card" aria-label="Procedural Ambient Soundscape Mixer">
+          <div class="card-head">
+            <div>
+              <p class="card-eyebrow">01 · PROCEDURAL WEB AUDIO</p>
+              <h2 class="card-title">Ambient Soundscape</h2>
+            </div>
+
+            <div class="audio-head-right">
+              <div id="audio-bars" class="audio-bars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <button id="btn-audio-master" class="btn-pill" type="button" aria-pressed="false">
+                <span class="pill-dot"></span>
+                <span id="audio-master-label">Audio Off</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="mixer-channels">
+            <!-- Warm Rain -->
+            <div class="channel-row">
+              <div class="channel-meta">
+                <div class="channel-name">
+                  <span class="channel-kanji">雨</span>
+                  <div>
+                    <label for="vol-rain">Warm Rain</label>
+                    <span class="channel-sub">Filtered pink noise &amp; soft drift</span>
+                  </div>
+                </div>
+                <output id="out-rain" class="channel-val" for="vol-rain">45%</output>
+              </div>
+              <input id="vol-rain" type="range" min="0" max="100" value="45" class="washi-slider" />
+            </div>
+
+            <!-- Brown Noise -->
+            <div class="channel-row">
+              <div class="channel-meta">
+                <div class="channel-name">
+                  <span class="channel-kanji">響</span>
+                  <div>
+                    <label for="vol-brown">Brown Noise</label>
+                    <span class="channel-sub">Deep low-frequency focus hum</span>
+                  </div>
+                </div>
+                <output id="out-brown" class="channel-val" for="vol-brown">30%</output>
+              </div>
+              <input id="vol-brown" type="range" min="0" max="100" value="30" class="washi-slider" />
+            </div>
+
+            <!-- Midnight Drone -->
+            <div class="channel-row">
+              <div class="channel-meta">
+                <div class="channel-name">
+                  <span class="channel-kanji">夜</span>
+                  <div>
+                    <label for="vol-drone">Midnight Drone</label>
+                    <span class="channel-sub">Detuned harmonic D-minor chord</span>
+                  </div>
+                </div>
+                <output id="out-drone" class="channel-val" for="vol-drone">25%</output>
+              </div>
+              <input id="vol-drone" type="range" min="0" max="100" value="25" class="washi-slider" />
+            </div>
+          </div>
+
+          <div class="preset-strip" aria-label="Soundscape Presets">
+            <button class="preset-chip" type="button" data-preset="kyoto">Kyoto Rain</button>
+            <button class="preset-chip" type="button" data-preset="sumi">Deep Sumi</button>
+            <button class="preset-chip" type="button" data-preset="shrine">Midnight Shrine</button>
+            <button class="preset-chip" type="button" data-preset="silence">Silence</button>
+          </div>
+        </section>
+
+        <!-- Module 02: LocalStorage Focus Tasks OS -->
+        <section class="atelier-card tasks-card" aria-label="Focus Tasks Ledger">
+          <div class="card-head">
+            <div>
+              <p class="card-eyebrow">02 · LOCAL TASK LEDGER</p>
+              <h2 class="card-title">Focus Intentions</h2>
+            </div>
+            <span id="tasks-progress" class="mono-meta muted">0 / 0 DONE</span>
+          </div>
+
+          <form id="task-form" class="task-form" autocomplete="off">
+            <input
+              id="task-input"
+              class="task-input"
+              type="text"
+              maxlength="120"
+              placeholder="Write a calm, single-threaded intention…"
+              aria-label="New focus task"
+            />
+            <div class="task-form-controls">
+              <div class="priority-picker" role="group" aria-label="Task Priority">
+                <button type="button" class="prio-btn" data-priority="high" aria-pressed="false">High</button>
+                <button type="button" class="prio-btn active" data-priority="normal" aria-pressed="true">Normal</button>
+                <button type="button" class="prio-btn" data-priority="low" aria-pressed="false">Low</button>
+              </div>
+              <button class="btn-add" type="submit">Add</button>
+            </div>
+          </form>
+
+          <div class="task-toolbar">
+            <div class="filter-group" role="group" aria-label="Filter Tasks">
+              <button type="button" class="filter-btn active" data-filter="all">All</button>
+              <button type="button" class="filter-btn" data-filter="active">Active</button>
+              <button type="button" class="filter-btn" data-filter="done">Done</button>
+            </div>
+            <button id="btn-clear-done" type="button" class="text-action">Clear Done</button>
+          </div>
+
+          <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+          <p id="task-empty" class="task-empty" hidden>
+            No intentions in this view. Add one above to anchor your focus block.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- Ephemeral Quiet Notice -->
+  <div id="notice-banner" class="notice-banner" role="status" aria-live="polite" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
